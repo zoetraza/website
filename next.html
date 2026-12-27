@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoetra | Simple apps for small businesses</title>
+<meta name="description" content="Zoetra makes simple apps for small businesses, shaped around the way you already work.">
+<!-- Remove this line when the site is ready for Google -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Familjen Grotesk';src:url(familjen.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Caveat;src:url(caveat.woff2) format('woff2');font-weight:700;font-display:swap}
+body{margin:0;background:#080808}
+*{box-sizing:border-box}
+a{color:inherit}a:hover{color:inherit}
+a:focus-visible{outline:3px solid #8A8A8A;outline-offset:4px}
+.pill{transition:background .35s,color .35s}.pill:hover{background:#080808;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px #FFFFFF}
+@media (prefers-reduced-motion:reduce){.pill{transition:none}}
+.try{--c:#16402F;--t:#CFE3D8;--p:#EDF4F0;background:var(--c);color:#fff;padding:clamp(80px,10vw,150px) clamp(20px,5vw,72px);transition:background .5s;scroll-margin-top:0}
+.try h2,.try h3,.nm input,.big{font-family:'Familjen Grotesk',sans-serif;font-weight:500;letter-spacing:-.04em}
+.try button,.try input{font:inherit;color:inherit}
+.try button{cursor:pointer;touch-action:manipulation}
+.try button:focus-visible,.try input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.try-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px clamp(40px,8vw,120px);align-items:center}
+.try h2{margin:0 0 44px;font-size:clamp(44px,6.4vw,88px);line-height:.96;max-width:8em}
+.nm{display:block}.nm span,.try legend{display:block;padding:0;font-size:16px;font-weight:500;margin-bottom:8px}
+.nm input{width:100%;padding:6px 0 10px;border:0;border-bottom:2px solid #fff;border-radius:0;background:none;font-size:clamp(30px,4vw,50px);line-height:1.1}
+.nm input::placeholder{color:#fff;opacity:.62}
+.nm input:focus-visible{outline:0;border-bottom-width:5px;padding-bottom:7px}
+.try fieldset{border:0;margin:30px 0 0;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.try .opts .o{min-height:46px;padding:0 20px;border-radius:23px;border:1.5px solid #fff;background:none;font-weight:600;font-size:16px}
+.try .opts .o[aria-pressed=true]{background:#fff;color:var(--c)}
+.try .opts .s{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.65);padding:0}
+.try .opts .s[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 5px var(--c),inset 0 0 0 8px #fff}
+.coach,.fine{text-wrap:balance}
+.coach{margin:0 auto 18px;min-height:3em;max-width:320px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:18px;font-weight:600;line-height:1.35}
+.fine{margin:16px auto 0;font-size:14px;line-height:1.45}
+.try-play .fine{text-align:center}
+.ph{width:100%;max-width:324px;height:620px;margin:0 auto;padding:8px;border-radius:44px;background:#0d0d0d}
+.scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:var(--p);color:#161616;display:flex;flex-direction:column;font-size:15px;line-height:1.35;transition:background .5s}
+.bar{display:flex;align-items:center;gap:10px;padding:18px 18px 10px;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar b,.inv b.m{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-size:15px;letter-spacing:0}
+.view{flex:1;min-height:0;margin:0 10px;background:#fff;border-radius:20px;overflow:hidden;position:relative}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 14px}
+.try .tabs button{min-height:44px;border:0;border-radius:22px;background:none;font-weight:600}
+.try .tabs button[aria-pressed=true]{background:var(--c);color:#fff}
+.dh{display:flex;justify-content:space-between;align-items:baseline;height:40px;padding:10px 14px 0;font-weight:700}
+.dh span{font-weight:600;font-size:13px;color:#555}
+.grid{position:absolute;inset:44px 8px 6px 50px}
+.hr{position:absolute;left:-40px;right:0;border-top:1px solid #e6e6e6;font-size:12px;font-weight:600;color:#666;line-height:1}
+.hr i{font-style:normal;position:relative;top:4px}
+.try .bk{position:absolute;left:0;right:0;border:0;border-radius:9px;background:var(--t);padding:5px 10px;text-align:left;overflow:hidden;font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:flex-start;z-index:1}
+.bk strong{display:block}.bk.new{background:var(--c)!important;color:#fff!important}
+.bk em{position:absolute;right:9px;top:6px;font-style:normal;font-weight:700;font-size:12px}
+.bk.pop{animation:pop .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scaleY(.1);opacity:0}}
+.try .bk.open{background:#fff;border:2px dashed var(--c);color:var(--c);font-weight:700;justify-content:center;align-items:center}
+.try.s0 .bk.open{animation:call 1.8s ease-in-out infinite}
+.try.s1 .bk.new:not(.paid){animation:call 1.8s ease-in-out infinite}
+@keyframes call{50%{transform:scale(1.035)}}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:2}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:94%;overflow:auto;z-index:3;background:#fff;border-radius:24px 24px 0 0;padding:20px 18px;outline:0;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.shade[hidden],.sheet[hidden]{display:none}
+.sheet h4{margin:0 0 2px;font-size:22px;font-family:'Familjen Grotesk',sans-serif;letter-spacing:-.02em;padding-right:44px}
+.sheet p{margin:0 0 12px;color:#444}
+.sheet .l{margin:14px 0 6px;font-weight:700;color:#161616}
+.try .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick.three{grid-template-columns:repeat(3,1fr)}
+.try .pick button{min-height:46px;border-radius:12px;border:1.5px solid #bbb;background:#fff;padding:5px 6px;font-size:14px;font-weight:600;line-height:1.2}
+.pick small{display:block;font-size:13px;font-weight:500}
+.try .pick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.try .do{width:100%;min-height:50px;margin-top:16px;border:0;border-radius:25px;background:var(--c);color:#fff;font-weight:700}
+.note{background:var(--p);border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.mon{padding:18px 16px}.big{font-size:52px;line-height:1;margin:4px 0 22px;font-variant-numeric:tabular-nums}
+.bars{height:150px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;margin-bottom:20px;text-align:center;font-size:13px;font-weight:600}
+.bars i{display:block;border-radius:7px;background:var(--t);margin-bottom:6px;transition:height .7s cubic-bezier(.2,.8,.2,1)}.bars .now i{background:var(--c)}
+.ln{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #ddd;font-variant-numeric:tabular-nums}.ln.t{font-weight:700;border-top:2px solid #161616}
+.inv .top{display:flex;gap:12px;align-items:center;padding-right:40px;margin-bottom:16px}
+.inv b.m{width:52px;height:52px;font-size:20px}
+.inv .top h4{padding:0;overflow-wrap:anywhere;line-height:1.1}
+.stamp{display:inline-block;margin:16px 0 0;padding:4px 14px;border:3px solid var(--c);border-radius:8px;color:var(--c);font-weight:800;font-size:20px;transform:rotate(-5deg);animation:st .4s .3s both cubic-bezier(.2,1.4,.4,1)}
+@keyframes st{from{transform:rotate(-5deg) scale(2.4);opacity:0}}
+.start{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:0;border-radius:28px;background:#fff;color:#161616;font-size:17px}
+.start::backdrop{background:rgba(0,0,0,.72)}
+.start form{position:relative;padding:32px 26px 28px}
+.start h3{margin:0 40px 22px 0;font-size:40px;line-height:1}
+.start label{display:block;margin-top:16px;font-weight:600}
+.start input{display:block;width:100%;height:54px;margin-top:6px;padding:0 14px;border:1.5px solid #767676;border-radius:12px;background:#fff}
+.start .hint{margin:12px 0 0;font-size:15px;line-height:1.45;color:#474747}
+.start .go{width:100%;margin-top:22px;background:var(--c)}
+#t-mailerr{margin:8px 0 0;font-weight:600;color:#A3180C}#t-mailerr:empty{display:none}
+.sheet input{width:100%;height:46px;margin-bottom:8px;padding:0 12px;border:1.5px solid #767676;border-radius:12px;background:#fff;font-size:16px}
+.bk strong,.bk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk strong{padding-right:34px}
+.lead{max-width:1240px;margin:clamp(60px,8vw,110px) auto 0;padding-top:36px;border-top:1px solid rgba(255,255,255,.55)}
+.lead h3{margin:0 0 28px;font-size:clamp(32px,4.4vw,60px);line-height:1;overflow-wrap:anywhere}
+.lead-f{display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:end}
+.lead label{font-size:16px;font-weight:500}
+.lead input{display:block;width:100%;height:56px;margin-top:8px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#161616!important}
+.try .go{height:56px;padding:0 28px;border:0;border-radius:28px;background:#080808;color:#fff;font-weight:600}
+#t-err{margin:12px 0 0;font-weight:600}#t-err:empty{display:none}
+@media(max-width:860px){.try-in{grid-template-columns:minmax(0,1fr)}.lead-f{grid-template-columns:minmax(0,1fr)}.try h2{margin-bottom:34px}}
+@media(prefers-reduced-motion:reduce){.try *,.try{animation:none!important;transition:none!important}}
+.sheet .er{margin:8px 0 0;font-weight:600;color:#A3180C}.sheet .er:empty{display:none}
+.start textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid #767676;border-radius:12px;background:#fff;color:inherit;font:inherit;resize:vertical}
+.start .tick{display:flex;gap:12px;align-items:center;min-height:44px;margin-top:10px;cursor:pointer}.start .tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--c)}
+.start .er{margin:12px 0 0;font-weight:600;color:#A3180C}.start .er:empty,.sent:empty{display:none}
+.hp{position:absolute!important;left:-9999px;width:1px!important;height:1px!important}
+.sent{margin:0;font-size:20px;font-weight:600;line-height:1.4;outline:0}.done .fields{display:none}
+.try .go[disabled]{opacity:.6;cursor:default}
+[data-row] .rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:36px clamp(36px,7vw,110px);align-items:center;padding-top:clamp(28px,4vw,56px)}
+.vz{--k:1;background:#fff;color:#161616;border-radius:26px;padding:20px;font-size:16px;line-height:1.35}
+.vh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}.vh b{font:700 24px/1.1 'Familjen Grotesk',sans-serif;letter-spacing:-.02em}.vh span{font-size:14px;font-weight:500;color:#555}
+.v1g{position:relative;height:330px;margin-left:52px}.v1g i{position:absolute;left:-52px;font-style:normal;font-size:14px;font-weight:600;color:#555;line-height:1.2}
+.v1g>div{position:absolute;padding:10px 14px;overflow:hidden;transform-origin:0 0;transform:scaleY(clamp(0,var(--k)*2.5 - var(--d),1))}.v1g b{display:block}
+.v1g .n{left:0;background:#F2674A;color:#2B0B02}.v1g .r{background:#16402F;color:#fff;border-radius:12px}
+.v1g em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.v2 .c,.v3 .m{opacity:clamp(0,var(--k)*2.2 - var(--d),1)}
+.v2 .c{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-top:1px solid #d9d9d9;transform:translateY(calc((1 - clamp(0,var(--k)*2.2 - var(--d),1))*26px))}.v2 .c span{grid-column:1/-1;color:#444}.v2 .c .f{font:700 27px/1.3 Caveat,cursive;color:#16402F}
+.v3 .m{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:9px 0;font-variant-numeric:tabular-nums}.v3 u{grid-column:1/-1;height:16px;border-radius:8px;background:var(--b);width:var(--w);transform-origin:0 0;transform:scaleX(clamp(0,var(--k)*2.4 - var(--d),1))}
+.v3 .left{margin-top:8px;padding-top:16px;border-top:2px solid #161616}.v3 .left b{font:700 34px/1 'Familjen Grotesk',sans-serif;letter-spacing:-.03em}.v3 .left span{font-weight:700;align-self:end}
+@media(max-width:860px){[data-row] .rw{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="root" style="--st: min(100svh, 860px); font-family: Figtree, system-ui, sans-serif; font-size: 18px; line-height: 1.55; color: #080808; background: #FFFFFF; overflow-x: clip">
+
+<header data-hero style="position: relative; height: calc(var(--st) * 2.7); background: #080808; color: #FFFFFF">
+  <div data-stage style="position: sticky; top: 0; height: var(--st); overflow: hidden; background: #080808">
+    <canvas data-leaf role="img" aria-label="Sheets of paper turning slowly into the Zoetra leaf mark" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+    <div data-intro style="position: absolute; inset: 0; padding: 22px clamp(20px, 5vw, 72px) clamp(28px, 5vw, 64px); display: flex; flex-direction: column; justify-content: space-between">
+      <nav aria-label="Main" style="display: flex; align-items: center; justify-content: space-between; gap: 20px">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+          <svg width="26" height="26" viewBox="0 0 100 100" fill="#FFFFFF" aria-hidden="true"><path d="M5 5H95C95 33 77 48 50 48C50 29 34 17 5 15Z"></path><path d="M5 5H95C95 33 77 48 50 48C50 29 34 17 5 15Z" transform="rotate(180 50 50)"></path></svg>
+          <span style="font-family: 'Familjen Grotesk', sans-serif; font-weight: 600; font-size: 23px; letter-spacing: -0.02em">Zoetra</span>
+        </div>
+        <button type="button" data-msg style="border: 0; padding: 0; background: none; color: inherit; font-family: inherit; cursor: pointer; text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; text-underline-offset: 6px; text-decoration-thickness: 1px">Talk to us</button>
+      </nav>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <h1 style="margin: 0; max-width: 7.2em; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(50px, 8.2vw, 116px); line-height: 0.94; letter-spacing: -0.045em">Paper, <br>brought to&nbsp;life.</h1>
+        <p style="margin: 0; max-width: 350px; font-size: 18px; line-height: 1.5; color: #D2D2D2">Simple apps for small businesses, shaped around the way you already work.</p>
+        <button type="button" class="pill" id="t-open" style="border: 0; font-family: inherit; font-size: inherit; cursor: pointer; align-self: flex-start; display: inline-flex; align-items: center; min-height: 56px; margin-top: 8px; padding: 0 30px; border-radius: 28px; background: #FFFFFF; color: #080808; font-weight: 600; text-decoration: none">Try it with your business</button>
+      </div>
+    </div>
+    <div data-word aria-hidden="true" style="pointer-events: none; position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-family: 'Familjen Grotesk', sans-serif; font-weight: 600; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.035em; opacity: 0">Zoetra</div>
+  </div>
+</header>
+
+<section data-say style="position: relative; padding: clamp(90px, 15vw, 220px) clamp(20px, 5vw, 72px)">
+  <p data-lit style="margin: 0 auto; max-width: 1080px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(34px, 5.4vw, 76px); line-height: 1.08; letter-spacing: -0.035em"><span>You run it all from a book, </span><span>a few loose slips </span><span>and your own good memory. </span><span>It works, </span><span>because you do. </span><span>We take that book, </span><span>exactly as you use it, </span><span>and make it move.</span></p>
+</section>
+
+<section id="salon" data-salon style="position: relative; height: calc(var(--st) * 2.6); background: #080808; color: #FFFFFF">
+  <div data-stage style="position: sticky; top: 0; height: var(--st); overflow: hidden; padding: 28px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 26px 40px">
+    <h2 style="flex: 1 1 340px; min-width: 0; margin: 0; display: grid; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(44px, 7.4vw, 104px); line-height: 0.95; letter-spacing: -0.045em"><span data-was style="grid-area: 1 / 1; opacity: 0">This is Thursday.</span><span data-is style="grid-area: 1 / 1; align-self: end">So is&nbsp;this.</span></h2>
+    <div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center; perspective: 1700px">
+      <div style="position: relative; width: 300px; height: 500px; transform-style: preserve-3d">
+        <div style="position: absolute; inset: 0; padding: 8px; border-radius: 42px; background: #1B1B1B; box-shadow: inset 0 0 0 1.5px #4A4A4A">
+          <div style="height: 100%; border-radius: 34px; background: #EDF4F0; color: #14231C; padding: 20px 10px 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 8px"><span style="font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">This week</span><span style="font-size: 12px; font-weight: 600; color: #4A5F55">Sample salon</span></div>
+            <div style="flex: 1; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 22px; overflow: hidden">
+              <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; font-size: 12px; font-weight: 600; color: #4A5F55; border-bottom: 1px solid #E1E8E4">
+                <div style="padding: 8px 0">Tue</div><div style="padding: 8px 0">Wed</div><div style="padding: 8px 0; background: #16402F; color: #FFFFFF; font-weight: 700">Thu</div><div style="padding: 8px 0">Fri</div><div style="padding: 8px 0">Sat</div>
+              </div>
+              <div style="position: relative; flex: 1; background: #FFFFFF">
+                <div id="blocks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-page aria-hidden="true" style="position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; transform: rotateY(-152deg)">
+          <div style="position: absolute; inset: 0; padding: 26px 20px 20px 30px; border-radius: 3px 10px 10px 3px; background: #F7F7F5 repeating-linear-gradient(#F7F7F5 0 39px, #C9C9C9 39px 40px); color: #1B1B1B; font-family: Caveat, cursive; font-weight: 700; font-size: 27px; line-height: 40px; white-space: nowrap; backface-visibility: hidden; -webkit-backface-visibility: hidden">
+            <div style="font-size: 34px">Thursday</div>
+            <div>8:00 Carla, cut</div>
+            <div>9:30 Naledi, tint</div>
+            <div><s>10:30 Priya</s></div>
+            <div>10:15 Priya?? blow</div>
+            <div><s>11:30</s> 12:00 Elsa foils</div>
+            <div>Joan, cut. 3pm?</div>
+            <div>&nbsp;</div>
+            <div>phone Marie back!</div>
+            <div><s>shampoo x2</s> owes R80</div>
+          </div>
+          <div style="position: absolute; inset: 0; border-radius: 10px 3px 3px 10px; background: linear-gradient(90deg, #BDBDBB, #F2F2F0 70%, #9C9C9A); transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try" aria-labelledby="try-h">
+  <div class="try-in">
+    <div class="try-say">
+      <h2 id="try-h">Go on, put your name on&nbsp;it.</h2>
+      <label class="nm"><span>Your business name</span><input id="t-name" type="text" maxlength="26" autocomplete="organization" autocapitalize="words" spellcheck="false" placeholder="Type it here"></label>
+      <fieldset><legend>What do you do?</legend><div class="opts" id="t-type"></div></fieldset>
+      <fieldset><legend>Pick your colour</legend><div class="opts" id="t-col"></div></fieldset>
+    </div>
+    <div class="try-play">
+      <p class="coach" id="t-coach" aria-live="polite"></p>
+      <div class="ph"><div class="scr">
+        <div class="bar"><b id="t-mono" aria-hidden="true"></b><span id="t-shop"></span></div>
+        <div class="view" id="t-view"></div>
+        <div class="tabs"><button type="button" data-tab="day">Day</button><button type="button" data-tab="money">Money</button></div>
+        <div class="shade" id="t-shade" hidden></div>
+        <div class="sheet" id="t-sheet" role="dialog" aria-label="Details" tabindex="-1" hidden></div>
+      </div></div>
+      <p class="fine">Made-up clients and prices. You can't break anything.</p>
+    </div>
+  </div>
+  <dialog class="start" id="t-start" aria-labelledby="t-start-h">
+    <form id="t-begin" novalidate>
+      <button type="button" class="x" id="t-shut" aria-label="Close">×</button>
+      <h3 id="t-start-h">Let's make it yours.</h3>
+      <label>Business name<input id="t-name0" type="text" maxlength="26" autocomplete="organization" autocapitalize="words" spellcheck="false"></label>
+      <label>Business email<input id="t-mail0" type="email" inputmode="email" autocomplete="email" aria-describedby="t-mailnote t-mailerr"></label>
+      <p id="t-mailerr" role="alert"></p>
+      <label class="tick"><input id="t-ok0" type="checkbox"><span>Zoetra may contact me about this</span></label>
+      <p class="hint" id="t-mailnote">Just want to play? Leave the email out. We only get it if you tick the box.</p>
+      <button type="submit" class="go">Start playing</button>
+    </form>
+  </dialog>
+  <dialog class="start" id="t-msg" aria-labelledby="t-msg-h">
+    <form id="t-msgf" novalidate>
+      <button type="button" class="x" id="t-msgx" aria-label="Close">×</button>
+      <h3 id="t-msg-h">Send us a message.</h3>
+      <div class="fields">
+        <label>Your name<input id="m-who" name="who" type="text" maxlength="80" autocomplete="name"></label>
+        <label>Email or WhatsApp number<input id="m-reach" name="reach" type="text" maxlength="120" autocomplete="email"></label>
+        <label>Message<textarea id="m-text" name="text" rows="4" maxlength="2000"></textarea></label>
+        <input class="hp" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="er" role="alert"></p>
+        <button type="submit" class="go">Send message</button>
+        <p class="hint">Want to show us your book? We'll reply, and you can send the photos then. We only use your details to answer you.</p>
+      </div>
+      <p class="sent" role="status" tabindex="-1"></p>
+    </form>
+  </dialog>
+  <form class="lead" id="t-lead" novalidate>
+    <h3 id="t-want"></h3>
+    <div class="fields"><div class="lead-f">
+      <label>Your name<input name="who" type="text" autocomplete="name"></label>
+      <label>Email or WhatsApp number<input name="reach" type="text" autocomplete="email" aria-describedby="t-err"></label>
+      <button class="go" type="submit">Ask Zoetra about it</button>
+    </div>
+    <p id="t-err" class="er" role="alert"></p>
+    <p class="fine">This goes straight to Zoetra. We only use your details to answer you.</p></div>
+    <p class="sent" role="status" tabindex="-1"></p>
+  </form>
+</section>
+
+<section style="background: #080808; color: #FFFFFF; padding: clamp(70px, 9vw, 140px) 0 clamp(90px, 13vw, 190px); overflow: hidden">
+  <div style="padding: 0 clamp(20px, 5vw, 72px); display: flex; flex-direction: column">
+    <div data-row style="padding: clamp(24px, 3.4vw, 48px) 0"><div data-line style="height: 1px; background: #5A5A5A; transform-origin: 0 0"></div><div class="rw"><div><h3 data-slide style="margin: 0 0 14px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(38px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.045em">Two clients, one hour.</h3><p style="margin: 0; max-width: 520px; color: #BDBDBD">While Naledi's colour sets, Priya gets her blow-dry. The week shows both, side by side.</p></div><div class="vz v1" data-viz role="img" aria-label="Sample day: Naledi's tint goes on at 9:30 and sets from 10:15 to 11:15. Priya's blow-dry sits next to it in that hour. Naledi's rinse follows at 11:15.">
+<div class="vh"><b>Thursday</b><span>Sample salon</span></div><div class="v1g">
+<i style="top:0">9:30</i><i style="top:33.3%">10:15</i><i style="top:77.8%">11:15</i>
+<div class="n" style="top:0;height:33.3%;right:0;border-radius:12px 12px 12px 0;--d:0"><b>Naledi</b>Tint goes on</div>
+<div class="n" style="top:33.3%;height:44.5%;width:15%;border-radius:0;--d:.5"><em>Colour sets</em></div>
+<div class="n" style="top:77.8%;height:22.2%;right:0;border-radius:0 12px 12px 12px;--d:1"><b>Naledi</b>Rinse and style</div>
+<div class="r" style="top:35.3%;height:40.5%;left:18%;right:0;--d:1.5"><b>Priya</b>Blow-dry, start to finish</div>
+</div></div></div></div>
+    <div data-row style="padding: clamp(24px, 3.4vw, 48px) 0"><div data-line style="height: 1px; background: #5A5A5A; transform-origin: 0 0"></div><div class="rw"><div><h3 data-slide style="margin: 0 0 14px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(38px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.045em">Every formula, remembered.</h3><p style="margin: 0; max-width: 520px; color: #BDBDBD">What was mixed, when, and what she paid. One tap on her name.</p></div><div class="vz v2" data-viz><div class="vh"><b>Naledi</b><span>Sample client</span></div>
+<div class="c" style="--d:0"><b>12 November</b><b>R650</b><span class="f">6.3 with 20 vol, 40 min</span><span>Perfect. Do this again.</span></div>
+<div class="c" style="--d:.6"><b>1 October</b><b>R650</b><span class="f">6.3 with 20 vol, 30 min</span><span>Too warm. Leave it longer.</span></div>
+<div class="c" style="--d:1.2"><b>20 August</b><b>R620</b><span class="f">5.0 with 20 vol, 35 min</span><span>Too dark. Go one lighter.</span></div></div></div></div>
+    <div data-row style="padding: clamp(24px, 3.4vw, 48px) 0"><div data-line style="height: 1px; background: #5A5A5A; transform-origin: 0 0"></div><div class="rw"><div><h3 data-slide style="margin: 0 0 14px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(38px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.045em">Every rand, in and out.</h3><p style="margin: 0; max-width: 520px; color: #BDBDBD">Sales, supplier invoices and what is left over. Only the owner sees it.</p></div><div class="vz v3" data-viz><div class="vh"><b>This week</b><span>Sample salon, owner only</span></div>
+<div class="m" style="--w:100%;--d:0;--b:#16402F"><span>Sales</span><b>R5 080</b><u></u></div>
+<div class="m" style="--w:25.4%;--d:.6;--b:#F2674A"><span>Colour stock</span><b>R1 290</b><u></u></div>
+<div class="m" style="--w:6.7%;--d:.9;--b:#F2674A"><span>Laundry</span><b>R340</b><u></u></div>
+<div class="m left" style="--w:67.9%;--d:1.2;--b:#16402F"><span>Left over</span><b>R3 450</b><u></u></div></div></div></div>
+  </div>
+</section>
+
+<section style="background: #FFFFFF; padding: clamp(80px, 11vw, 160px) clamp(20px, 5vw, 72px)">
+  <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 64px 56px">
+    <div><svg data-step="0.3" viewBox="-14 -14 128 128" aria-hidden="true" style="width: 132px; height: 132px; margin-left: -14px"><g transform="translate(50 50) rotate(-120) scale(.42) translate(-50 -50)"><path d="M5 5H95C95 33 77 48 50 48C50 29 34 17 5 15Z"></path><path d="M5 5H95C95 33 77 48 50 48C50 29 34 17 5 15Z" transform="rotate(180 50 50)"></path></g></svg><h3 style="margin: 20px 0 10px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -0.03em">Show us your book</h3><p style="margin: 0; color: #474747">A week of bookings, your price list, your shorthand. Photos from your phone will do.</p></div>
+    <div><svg data-step="0.65" viewBox="-14 -14 128 128" aria-hidden="true" style="width: 132px; height: 132px; margin-left: -14px"><g transform="translate(50 50) rotate(-58) scale(.72) translate(-50 -50)"><path d="M5 5H95C95 33 77 48 50 48C50 29 34 17 5 15Z"></path><path d="M5 5H95C95 33 77 48 50 48C50 29 34 17 5 15Z" transform="rotate(180 50 50)"></path></g></svg><h3 style="margin: 20px 0 10px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -0.03em">We set it up for you</h3><p style="margin: 0; color: #474747">Your services, prices and rules, with your logo on the invoice. Play with it before anything counts.</p></div>
+    <div><svg data-step="1" viewBox="-14 -14 128 128" aria-hidden="true" style="width: 132px; height: 132px; margin-left: -14px"><g><path d="M5 5H95C95 33 77 48 50 48C50 29 34 17 5 15Z"></path><path d="M5 5H95C95 33 77 48 50 48C50 29 34 17 5 15Z" transform="rotate(180 50 50)"></path></g></svg><h3 style="margin: 20px 0 10px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -0.03em">Put the pen down</h3><p style="margin: 0; color: #474747">Keep the paper next to it until the day you notice you stopped reaching for it.</p></div>
+  </div>
+</section>
+
+<footer id="talk" style="position: relative; height: min(100svh, 860px); min-height: 620px; overflow: hidden; background: #080808; color: #FFFFFF">
+  <canvas data-leaf="end" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+  <div style="position: absolute; inset: 0; padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 72px) 26px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 26px">
+    <h2 style="margin: 0; max-width: 8.4em; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(44px, 7.2vw, 100px); line-height: 0.95; letter-spacing: -0.045em">Send us your messiest page.</h2>
+    <button type="button" class="pill" data-msg style="border: 0; font-family: inherit; font-size: inherit; cursor: pointer; display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border-radius: 28px; background: #FFFFFF; color: #080808; font-weight: 600; text-decoration: none">Send us a message</button>
+    <div style="width: 100%; margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; font-size: 15px; color: #BDBDBD"><span>Zoetra, made in South Africa</span><span>zoetraza@gmail.com</span></div>
+  </div>
+</footer>
+</div>
+<script>
+class Site {
+  constructor(el) { this.el = el; }
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.px = 0; this.pxT = 0; this.t = 6; this.last = 0; this.alive = true;
+    this.leaf = new Path2D('M5 5H95C95 33 77 48 50 48C50 29 34 17 5 15Z');
+    this.onMove = (e) => { this.pxT = e.clientX / window.innerWidth - 0.5; };
+    window.addEventListener('pointermove', this.onMove, { passive: true });
+    this.loop = (now) => {
+      if (!this.alive) return;
+      const dt = Math.min(0.05, (now - this.last) / 1000 || 0); this.last = now;
+      if (!this.mq.matches) { this.t += dt; this.px += (this.pxT - this.px) * 0.05; }
+      if (this.el) this.paint();
+      this.raf = requestAnimationFrame(this.loop);
+    };
+    this.raf = requestAnimationFrame(this.loop);
+  }
+  componentWillUnmount() { this.alive = false; cancelAnimationFrame(this.raf); window.removeEventListener('pointermove', this.onMove); }
+  paint() {
+    const el = this.el, vh = window.innerHeight, calm = this.mq.matches, flat = calm || vh > 2000;
+    const cl = (v) => Math.max(0, Math.min(1, v)), seg = (p, a, b) => { const x = cl((p - a) / (b - a)); return x * x * (3 - 2 * x); };
+    const one = (s) => el.querySelector(s), all = (s) => el.querySelectorAll(s);
+    const prog = (track) => { const r = track.getBoundingClientRect(), h = track.firstElementChild.offsetHeight; return cl(-r.top / Math.max(1, r.height - h)); };
+    /* opening: sheets settle into the mark, then the mark becomes the white page */
+    const hero = one('[data-hero]'), size = flat ? 'var(--st)' : 'calc(var(--st) * 2.7)';
+    if (hero.style.height !== size) hero.style.height = size;
+    const p = flat ? 0 : prog(hero);
+    this.draw(one('[data-leaf]'), seg(p, 0.02, 0.5), seg(p, 0.54, 0.88), false);
+    const say = one('[data-say]'), lift = flat ? '0px' : 'calc(var(--st) * -0.4)'; if (say.style.marginTop !== lift) say.style.marginTop = lift;
+    const intro = one('[data-intro]'), out = seg(p, 0.03, 0.24);
+    intro.style.opacity = 1 - out; intro.style.transform = 'translateY(' + (-60 * out) + 'px)'; intro.style.visibility = out > 0.99 ? 'hidden' : 'visible';
+    one('[data-word]').style.opacity = seg(p, 0.36, 0.46) * (1 - seg(p, 0.54, 0.62));
+    this.draw(one('[data-leaf="end"]'), 0, 0, true);
+    /* statement: each phrase darkens as it is reached */
+    all('[data-lit] span').forEach((s) => { const r = s.getBoundingClientRect(); s.style.opacity = flat ? 1 : 0.16 + 0.84 * seg(vh - r.top, vh * 0.16, vh * 0.46); });
+    /* Thursday: the diary page turns and the week fills in behind it */
+    const salon = one('[data-salon]'), sh = flat ? 'var(--st)' : 'calc(var(--st) * 2.6)';
+    if (salon.style.height !== sh) salon.style.height = sh;
+    const q = flat ? 1 : prog(salon), turn = seg(q, 0.14, 0.72);
+    one('[data-page]').style.transform = 'rotateY(' + (-152 * turn).toFixed(2) + 'deg) rotateZ(' + (-2.5 * Math.sin(Math.PI * turn)).toFixed(2) + 'deg)';
+    one('[data-was]').style.opacity = 1 - seg(q, 0.2, 0.38);
+    const is = one('[data-is]'), inn = seg(q, 0.42, 0.6); is.style.opacity = inn; is.style.transform = 'translateY(' + (24 * (1 - inn)) + 'px)';
+    const bl = all('[data-blk]'); bl.forEach((b, i) => { const k = seg(q, 0.36 + 0.4 * i / bl.length, 0.52 + 0.4 * i / bl.length); b.style.transform = 'scaleY(' + k + ')'; });
+    /* big lines: rule draws itself, words glide in */
+    all('[data-row]').forEach((r) => { const k = flat ? 1 : seg(vh - r.getBoundingClientRect().top, 0, vh * 0.55); r.querySelector('[data-line]').style.transform = 'scaleX(' + k + ')'; const s = r.querySelector('[data-slide]'); s.style.transform = 'translateX(' + (12 * (1 - k)) + 'vw)'; s.style.opacity = 0.2 + 0.8 * k; });
+    all('[data-viz]').forEach((z) => { const k = flat ? 1 : cl((vh - z.getBoundingClientRect().top - vh * 0.12) / (vh * 0.5)); z.style.setProperty('--k', k.toFixed(3)); });
+    all('[data-step]').forEach((s) => { const end = Number(s.dataset.step), k = flat ? 1 : seg(vh - s.getBoundingClientRect().top, vh * 0.05, vh * 0.6), v = end * k; s.firstElementChild.setAttribute('transform', 'translate(50 50) rotate(' + (-172 * (1 - v)).toFixed(1) + ') scale(' + (0.15 + 0.85 * v).toFixed(3) + ') translate(-50 -50)'); });
+  }
+  draw(cv, form, zoom, end) {
+    const r = cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight || !r.width) return;
+    const w = cv.offsetWidth, h = cv.offsetHeight, d = Math.min(1.75, window.devicePixelRatio || 1), W = Math.round(w * d), H = Math.round(h * d);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const c = cv.getContext('2d'), t = this.t, wide = w > 760, mix = (a, b, k) => a + (b - a) * k;
+    c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#080808'; c.fillRect(0, 0, w, h);
+    const u0 = wide ? Math.min(w * 0.62, h * 1.02) / 100 : Math.min(w * 1.0, h * 0.62) / 100, u1 = Math.min(w * 0.66, h * 0.56) / 100, u2 = Math.hypot(w, h) / 2 / 13;
+    let u = mix(u0, u1, form); if (zoom > 0) u = u * Math.pow(u2 / u, zoom);
+    const f = Math.min(1, zoom * 2.2), fx = mix(50, 67, f), fy = mix(50, 23, f);
+    const cx = mix(w * (wide ? 0.7 : 0.56), w / 2, form), cy = mix(h * (wide ? 0.47 : end ? 0.3 : 0.35), h * mix(0.45, 0.5, f), form);
+    if (zoom >= 1) { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); return; }
+    const N = form >= 1 ? 1 : 46, loose = 1 - form, turn = 0.55 * Math.sin(t * 0.13) + this.px * 0.5 + (end ? 2.2 : 0.35), twist = 2.5 + 0.65 * Math.sin(t * 0.19 + 1);
+    c.lineWidth = 0.16;
+    for (let i = 0; i < N; i++) {
+      const k = i / 46, a = loose * (turn + twist * k + 0.13 * Math.sin(t * 0.7 - k * 7)), s = 1 - 0.95 * k * loose;
+      const light = Math.pow(0.5 + 0.5 * Math.cos(a * 2 - 0.9 + t * 0.16), 2.4);
+      c.save(); c.translate(cx, cy); c.scale(u, u); c.translate(50 - fx, 50 - fy); c.rotate(a); c.scale(s, s); c.translate(-50, -50);
+      for (let n = 0; n < 2; n++) {
+        if (n) { c.translate(100, 100); c.rotate(Math.PI); }
+        const hi = Math.round(mix(26 + 226 * light, 255, form)), lo = Math.round(mix(8 + 66 * light, 255, form));
+        const g = c.createLinearGradient(5, 5, 74, 44); g.addColorStop(0, 'rgb(' + lo + ',' + lo + ',' + lo + ')'); g.addColorStop(1, 'rgb(' + hi + ',' + hi + ',' + hi + ')');
+        c.fillStyle = g; c.fill(this.leaf);
+        if (loose > 0.01) { c.strokeStyle = 'rgba(8,8,8,' + (0.55 * loose) + ')'; c.stroke(this.leaf); }
+      }
+      c.restore();
+    }
+  }
+  renderVals() {
+    const G = ['#CFE3D8', '#14231C'], H = ['#F2674A', '#2B0B02'], K = ['#16402F', '#FFFFFF'];
+    const raw = [
+      [0, 8.5, 1.5, 'Marie', 'Foils', G], [0, 11, 1, 'Thuli', 'Cut', G], [0, 13, 2, 'Aisha', 'Tint', G],
+      [1, 8, 1, 'Dineo', 'Cut', G], [1, 10, 2.5, 'Tessa', 'Foils', G], [1, 14, 1, 'Bev', 'Wash', G],
+      [2, 8, 1, 'Carla', 'Cut', K], [2, 9.5, 0.75, 'Naledi', 'Tint', H, 0, 1, '7px 7px 0 0'], [2, 10.25, 1, '', '', H, 0, 0.2, '0'], [2, 11.25, 0.5, 'Naledi', '', H, 0, 1, '0 7px 7px 7px'], [2, 10.32, 0.86, 'Priya', 'Blow', K, 0.25, 0.75], [2, 12, 2, 'Elsa', 'Foils', K], [2, 15, 1, 'Joan', 'Cut', K],
+      [3, 8, 2, 'Kayla', 'Tint', G], [3, 10.5, 1, 'Lulu', 'Cut', G], [3, 12.5, 2.5, 'Hanlie', 'Smooth', G],
+      [4, 8, 1, 'Lindi', 'Wash', G], [4, 9.25, 2, 'Petra', 'Foils', G]
+    ];
+    const blocks = raw.map(([d, s, len, name, svc, c, x = 0, w = 1, r = '7px']) => ({ x: d * 20 + 0.6 + x * 18.8, w: w * 18.8, y: (s - 7.85) / 8.4 * 100, h: (len - (r === '7px' ? 0.06 : 0)) / 8.4 * 100, name, svc, bg: c[0], ink: c[1], r }));
+    return blocks;
+  }
+}
+
+const site = new Site(document.getElementById('root'));
+document.getElementById('blocks').outerHTML = site.renderVals().map((b) => `<div data-blk style="position:absolute;left:${b.x}%;width:${b.w}%;top:${b.y}%;height:${b.h}%;padding:3px 0 0 4px;overflow:hidden;border-radius:${b.r};background:${b.bg};color:${b.ink};font-size:11px;line-height:1.15;font-weight:700;white-space:nowrap;transform-origin:0 0"><div>${b.name}</div><div style="font-weight:500">${b.svc}</div></div>`).join('');
+site.componentDidMount();
+</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('try');
+  const COLS = [['Green','#16402F','#CFE3D8','#EDF4F0'],['Plum','#5B1F4C','#EBD3E4','#F8EFF5'],['Blue','#1B3F73','#D0DEF2','#EEF3FA'],['Rust','#8F3417','#F5D8CB','#FBF1EC']];
+  const TYPES = {
+    Hair: { who:['Carla','Naledi','Elsa','Joan'], next:['Thandi','Marie','Priya'], role:'Stylist', staff:['Mia','Lebo','Zoe'], svc:[['Cut',280],['Blow-dry',220],['Tint',650],['Foils',980]], day:[0,2,3,1], note:['Two fingers off, keep the fringe.','6.3 with 20 vol, 35 minutes.','Fine foils, toner 9.1.','Big round brush, no spray.'] },
+    Barber: { who:['Sipho','Ruan','Ahmed','Kabelo'], next:['Themba','Johan','Yusuf'], role:'Barber', staff:['Dino','Sam','Vusi'], svc:[['Fade',150],['Beard',90],['Cut and beard',220],['Kids cut',100]], day:[0,2,0,1], note:['Skin fade, long on top.','Keep the beard full at the chin.','Number 2 sides, scissors on top.','Sits still for a sweet.'] },
+    Nails: { who:['Lerato','Anke','Fatima','Zanele'], next:['Nomsa','Chantel','Aisha'], role:'Nail tech', staff:['Mia','Pinky','Tash'], svc:[['Gel overlay',320],['Fill',260],['Acrylic set',450],['Pedi',280]], day:[0,2,1,3], note:['Almond shape, dusty pink.','Short and square. No glitter.','Medium coffin, milky white.','Always takes the red.'] }
+  };
+  const PAST = [2140, 1860, 0, 0, 0], HRS = [8, 9, 12, 14.5], LEN = [1, 1.5, 1.5, 1], R = (n) => 'R' + Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ' ');
+  const clock = (h) => Math.floor(h) + ':' + (h % 1 ? '30' : '00');
+  let name = '', type = 'Hair', col = 0, tab = 'day', appts, open, did = { book:0, pay:0, inv:0 }, mine = null, shown = 0, back = null;
+  const shop = () => name.trim() || 'Your salon';
+  const mono = () => shop().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).slice(0, 2).map((w) => Array.from(w.replace(/[^\p{L}\p{N}]/gu, ''))[0]).join('').toUpperCase();
+  /* everything typed goes in as text, never as HTML */
+  const h = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tag === 'button') e.type = 'button'; e.append(...kids); return e; };
+  const on = (e, f) => { e.addEventListener('click', f); return e; };
+  const press = (box, b) => [...box.children].forEach((c) => c.setAttribute('aria-pressed', c === b));
+  const taken = () => appts.reduce((s, a) => s + (a.paid ? a.svc[1] : 0), 0);
+
+  function reset() {
+    const T = TYPES[type];
+    appts = T.who.map((w, i) => ({ who:w, by:T.staff[i % 3], at:HRS[i], len:LEN[i], svc:T.svc[T.day[i]], note:T.note[T.day[i]], paid:i === 0 ? 'Card' : '' }));
+    open = [{ at:10.5, len:1.5 }, { at:13.5, len:1 }]; did = { book:0, pay:0, inv:0 }; mine = null; shown = taken(); tab = 'day'; close(); draw();
+  }
+  function brand() {
+    const c = COLS[col]; root.style.setProperty('--c', c[1]); root.style.setProperty('--t', c[2]); root.style.setProperty('--p', c[3]);
+    $('t-shop').textContent = shop(); $('t-mono').textContent = mono();
+    $('t-want').textContent = name.trim() ? 'Want this for ' + name.trim() + '?' : 'Want this for your business?';
+  }
+  function coach() {
+    const s = !did.book ? 0 : !did.pay ? 1 : !did.inv ? 2 : 3; root.classList.remove('s0','s1','s2','s3'); root.classList.add('s' + s);
+    const txt = ['Tap an open time and book someone in.', 'Now tap ' + (mine ? mine.who : 'a client') + ' and take the payment.', 'Open the invoice and see whose name is on it.', 'One client, start to finish. Now look at Money.'][s];
+    if ($('t-coach').textContent !== txt) $('t-coach').textContent = txt;
+  }
+  function draw(pop) {
+    const v = $('t-view'); v.replaceChildren(); coach();
+    root.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+    if (tab === 'day') {
+      v.append(h('div', 'dh', 'Thursday', h('span', '', R(taken()) + ' taken')));
+      const g = h('div', 'grid'), y = (t) => (t - 8) / 7.6 * 100 + '%';
+      for (let t = 8; t < 16; t++) { const r = h('div', 'hr', h('i', '', t + ':00')); r.style.top = y(t); g.append(r); }
+      const place = (e, a) => { e.style.top = y(a.at); e.style.height = 'calc(' + a.len / 7.6 * 100 + '% - 3px)'; g.append(e); };
+      [...appts, ...open].sort((a, b) => a.at - b.at).forEach((a) => {
+        if (!a.who) return place(on(h('button', 'bk open', clock(a.at) + ' is open'), () => book(a)), a);
+        const b = h('button', 'bk' + (a.mine ? ' new' : '') + (a.paid ? ' paid' : '') + (a === pop ? ' pop' : ''), h('strong', '', a.who), h('span', '', a.svc[0] + ' with ' + a.by));
+        if (a.paid) b.append(h('em', '', 'Paid')); place(on(b, () => client(a)), a);
+      });
+      v.append(g);
+    } else {
+      const now = taken(), days = [...PAST]; days[2] = now; const max = 2600, wk = PAST[0] + PAST[1] + now;
+      const big = h('div', 'big', R(shown)), bars = h('div', 'bars');
+      ['Tue','Wed','Thu','Fri','Sat'].forEach((d, i) => { const b = h('i', ''); b.style.height = (i === 2 ? shown : days[i]) / max * 120 + 3 + 'px'; const c = h('div', i === 2 ? 'now' : '', b, d); bars.append(c); if (i === 2) requestAnimationFrame(() => requestAnimationFrame(() => { b.style.height = now / max * 120 + 3 + 'px'; })); });
+      const line = (a, b, t) => h('div', 'ln' + (t ? ' t' : ''), h('span', '', a), h('span', '', b));
+      v.append(h('div', 'mon', 'Taken today', big, bars, line('In this week', R(wk)), line('Paid to suppliers', R(1290)), line('Left over', R(wk - 1290), 1)));
+      const from = shown, t0 = performance.now(); shown = now;
+      if (from !== now && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 800)); big.textContent = R(from + (now - from) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } else big.textContent = R(now);
+    }
+  }
+  function sheet(label, ...kids) {
+    const s = $('t-sheet'); if (s.hidden) back = document.activeElement; const x = on(h('button', 'x', '×'), close); x.setAttribute('aria-label', 'Close');
+    s.setAttribute('aria-label', label); s.replaceChildren(...kids, x); s.hidden = true; void s.offsetWidth; s.hidden = false; s.scrollTop = 0; $('t-shade').hidden = false; s.focus({ preventScroll:true });
+  }
+  function close() { const s = $('t-sheet'), was = !s.hidden; s.hidden = true; $('t-shade').hidden = true; if (was) (back && back.isConnected ? back : root.querySelector('[data-tab=day]')).focus({ preventScroll:true }); }
+  function choices(cls, list, first, cb) { const box = h('div', 'pick ' + cls); list.forEach((k, i) => { const b = on(h('button', '', ...k), () => { press(box, b); cb(i); }); b.setAttribute('aria-pressed', i === first); box.append(b); }); return box; }
+  function book(slot) {
+    const T = TYPES[type], free = T.next.filter((n) => !appts.some((a) => a.who === n)); let w = 1, s = 0;
+    const inp = h('input'); inp.id = 't-client'; inp.type = 'text'; inp.maxLength = 18; inp.autocomplete = 'off'; inp.placeholder = 'Type a name'; inp.setAttribute('autocapitalize', 'words');
+    const lab = h('label', 'l', 'Client'); lab.htmlFor = inp.id; lab.style.display = 'block';
+    const err = h('p', 'er'); err.setAttribute('role', 'alert');
+    const go = h('button', 'do', 'Book it in'), say = () => { const n = inp.value.trim(); go.textContent = n ? 'Book ' + n : 'Book it in'; if (n) err.textContent = ''; [...chips.children].forEach((c) => c.setAttribute('aria-pressed', c.textContent === n)); };
+    const chips = choices('three', free.map((n) => [n]), -1, (i) => { inp.value = free[i]; say(); });
+    inp.addEventListener('input', say);
+    on(go, () => {
+      const n = inp.value.trim(); if (!n) { err.textContent = 'Type a client name, or pick one.'; return inp.focus(); }
+      const a = { who:n, by:T.staff[w], at:slot.at, len:slot.len, svc:T.svc[s], note:T.note[s], paid:'', mine:1 };
+      open = open.filter((o) => o !== slot); appts.push(a); mine = a; did.book = 1; close(); draw(a);
+    });
+    sheet('New booking', h('h4', '', 'Thursday, ' + clock(slot.at)), lab, inp, chips, err, h('p', 'l', T.role), choices('three', T.staff.map((n) => [n]), w, (i) => { w = i; }), h('p', 'l', 'Service'), choices('', T.svc.map((x) => [x[0], h('small', '', R(x[1]))]), 0, (i) => { s = i; }), go);
+  }
+  function client(a) {
+    const kids = [h('h4', '', a.who), h('p', '', a.svc[0] + ' with ' + a.by + ' at ' + clock(a.at) + ', ' + R(a.svc[1])), h('div', 'note', h('strong', '', 'Last time: '), a.note)];
+    if (a.paid) kids.push(on(h('button', 'do', 'See the invoice'), () => invoice(a)));
+    else { let how = 0; const W = ['Card','Cash','EFT']; kids.push(h('p', 'l', 'How are they paying?'), choices('three', W.map((x) => [x]), 0, (i) => { how = i; }), on(h('button', 'do', 'Take ' + R(a.svc[1])), () => { a.paid = W[how]; did.pay = did.book = 1; draw(); paid(a); })); }
+    sheet(a.who, ...kids);
+  }
+  function paid(a) { sheet('Payment taken', h('h4', '', R(a.svc[1]) + ' is in.'), h('p', '', a.who + ' paid by ' + (a.paid === 'EFT' ? 'EFT' : a.paid.toLowerCase()) + '. You have taken ' + R(taken()) + ' today.'), on(h('button', 'do', 'See the invoice'), () => invoice(a))); }
+  function invoice(a) {
+    did.inv = 1; did.pay = 1; did.book = 1; coach(); const ln = (x, y, t) => h('div', 'ln' + (t ? ' t' : ''), h('span', '', x), h('span', '', y));
+    sheet('Invoice', h('div', 'inv', h('div', 'top', h('b', 'm', mono()), h('h4', '', shop())), h('p', '', 'Sample invoice 0' + (41 + appts.indexOf(a)) + ' for ' + a.who), ln(a.svc[0] + ' with ' + a.by, R(a.svc[1])), ln('Total', R(a.svc[1]), 1), h('div', 'stamp', 'PAID')), on(h('button', 'do', 'See today\'s money'), () => { tab = 'money'; close(); draw(); }));
+  }
+  Object.keys(TYPES).forEach((t) => { const b = on(h('button', 'o', t), () => { type = t; press($('t-type'), b); reset(); }); b.setAttribute('aria-pressed', t === type); $('t-type').append(b); });
+  COLS.forEach((c, i) => { const b = on(h('button', 's'), () => { col = i; press($('t-col'), b); brand(); }); b.style.background = c[1]; b.setAttribute('aria-label', c[0]); b.setAttribute('aria-pressed', i === col); $('t-col').append(b); });
+  root.querySelectorAll('[data-tab]').forEach((b) => on(b, () => { tab = b.dataset.tab; draw(); }));
+  on($('t-shade'), close); $('t-sheet').addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  $('t-name').addEventListener('input', (e) => { name = e.target.value; brand(); });
+  /* messages go to the script on Zoetra's own Google account: it saves a row and emails the owner */
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxB-XocuSDRaDgD4yi8iJ6IUD-2RZxVfMp1dCK8w42G0E-1gGGrnYNudBqLUfHAYky4/exec';
+  const canReply = (r) => /^\S+@\S+\.\S+$/.test(r) || (/^[+\d\s()-]+$/.test(r) && r.replace(/\D/g, '').length >= 9);
+  async function post(d) {
+    if (!ENDPOINT) throw new Error('preview');
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
+    try { const r = await (await fetch(ENDPOINT, { method:'POST', body:JSON.stringify({ business:name.trim(), trade:type, ...d }), signal:stop.signal })).json(); if (!r.ok) throw new Error('refused'); } finally { clearTimeout(t); }
+  }
+  async function submit(e, kind) {
+    e.preventDefault(); const f = e.target, er = f.querySelector('.er'), go = f.querySelector('.go'), reach = f.reach.value.trim(), text = f.text ? f.text.value.trim() : '';
+    if (go.disabled) return;
+    const bad = !canReply(reach) ? [f.reach, 'Add an email address or a full phone number so we can reply.'] : f.text && !text ? [f.text, 'Type your message first.'] : null;
+    [f.reach, f.text].forEach((x) => x && x.setAttribute('aria-invalid', !!bad && bad[0] === x)); er.textContent = bad ? bad[1] : ''; if (bad) return bad[0].focus();
+    const label = go.textContent; go.disabled = true; go.textContent = 'Sending…';
+    try {
+      await post({ kind, who:f.who.value.trim(), reach, text, site:f.site ? f.site.value : '' });
+      const ok = f.querySelector('.sent'); f.classList.add('done'); ok.textContent = 'Thank you. Your message is with Zoetra, and we will reply to ' + reach + '.'; ok.focus();
+    } catch (x) { er.textContent = x.message === 'preview' ? 'This is only the preview, so nothing was sent.' : 'That did not send. Please try again, or email zoetraza@gmail.com.'; }
+    go.disabled = false; go.textContent = label;
+  }
+  $('t-lead').addEventListener('submit', (e) => submit(e, 'Wants it for their business'));
+  $('t-msgf').addEventListener('submit', (e) => submit(e, 'Message'));
+  const box = $('t-msg');
+  document.querySelectorAll('[data-msg]').forEach((b) => on(b, () => { const f = $('t-msgf'); if (f.classList.contains('done')) { f.classList.remove('done'); f.text.value = ''; f.querySelector('.sent').textContent = ''; } if (!f.reach.value) f.reach.value = $('t-lead').reach.value; box.showModal(); f.who.focus(); }));
+  on($('t-msgx'), () => box.close()); on(box, (e) => { if (e.target === box) box.close(); });
+  const dlg = $('t-start'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  on($('t-open'), () => { $('t-name0').value = name; dlg.showModal(); $('t-name0').focus(); });
+  on($('t-shut'), () => dlg.close()); on(dlg, (e) => { if (e.target === dlg) dlg.close(); });
+  $('t-begin').addEventListener('submit', (e) => {
+    e.preventDefault(); const m = $('t-mail0').value.trim(), yes = $('t-ok0').checked, bad = (m || yes) && !/^\S+@\S+\.\S+$/.test(m);
+    $('t-mailerr').textContent = !bad ? '' : m ? 'Check the email address, or leave it empty.' : 'Add your email address, or untick the box.'; $('t-mail0').setAttribute('aria-invalid', !!bad); if (bad) return $('t-mail0').focus();
+    name = $('t-name0').value; $('t-name').value = name; if (m) $('t-lead').reach.value = m; brand(); dlg.close();
+    if (yes) { $('t-ok0').checked = false; post({ kind:'Started the demo, may be contacted', who:'', reach:m, text:'' }).catch(() => {}); }
+    root.querySelector('.try-play').scrollIntoView({ block:'center', behavior:calm.matches ? 'auto' : 'smooth' });
+  });
+  brand(); reset();
+})();
+</script>
+</body>
+</html>
