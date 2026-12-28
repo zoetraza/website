@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zoetra | Simple apps for small businesses</title>
-<meta name="description" content="Zoetra makes simple apps for small businesses in South Africa, starting with salons, barbers and nail bars. Try the booking app with your own business name.">
+<title>Zoetra | One app that runs the whole business</title>
+<meta name="description" content="Zoetra makes simple apps for small businesses in South Africa, starting with salons, barbers and nail bars. Bookings, sales, stock, invoices and money in one app. Try it with your own business name.">
 <link rel="canonical" href="https://zoetra.co.za/">
 <meta name="theme-color" content="#080808">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -45,8 +45,8 @@ a:focus-visible{outline:3px solid #8A8A8A;outline-offset:4px}
 .bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar b,.inv b.m{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-size:15px;letter-spacing:0}
 .view{flex:1;min-height:0;margin:0 10px;background:#fff;border-radius:20px;overflow:hidden;position:relative}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 14px}
-.try .tabs button{min-height:44px;border:0;border-radius:22px;background:none;font-weight:600}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:10px 10px 14px}
+.try .tabs button{min-height:44px;border:0;border-radius:22px;background:none;font-weight:600;font-size:14px;padding:0}
 .try .tabs button[aria-pressed=true]{background:var(--c);color:#fff}
 .dh{display:flex;justify-content:space-between;align-items:baseline;height:40px;padding:10px 14px 0;font-weight:700}
 .dh span{font-weight:600;font-size:13px;color:#555}
@@ -125,6 +125,41 @@ a:focus-visible{outline:3px solid #8A8A8A;outline-offset:4px}
 .v3 .m{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:9px 0;font-variant-numeric:tabular-nums}.v3 u{grid-column:1/-1;height:16px;border-radius:8px;background:var(--b);width:var(--w);transform-origin:0 0;transform:scaleX(clamp(0,var(--k)*2.4 - var(--d),1))}
 .v3 .left{margin-top:8px;padding-top:16px;border-top:2px solid #161616}.v3 .left b{font:700 34px/1 'Familjen Grotesk',sans-serif;letter-spacing:-.03em}.v3 .left span{font-weight:700;align-self:end}
 @media(max-width:860px){[data-row] .rw{grid-template-columns:minmax(0,1fr)}}
+
+.vs{position:relative;background:#fff;color:#080808}
+.vs h2,.dr h2{margin:0;font-family:'Familjen Grotesk',sans-serif;font-weight:500;font-size:clamp(44px,7.4vw,104px);line-height:.95;letter-spacing:-.045em}
+.vs>h2{padding:clamp(80px,11vw,160px) clamp(20px,5vw,72px) 0;max-width:10em}
+.vs ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px 40px}
+.vst{padding:48px clamp(20px,5vw,72px) 80px}
+.vs h3{margin:0 0 10px;font-family:'Familjen Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,4.8vw,68px);line-height:1;letter-spacing:-.04em}
+.vs li p{margin:0 0 20px;max-width:440px;color:#444}
+.vc{background:#EDF4F0;border-radius:26px;padding:20px;font-size:16px;line-height:1.35;color:#14231C}
+.vc .ln{border-color:#c4d5cc}.vc .ln.t{border-color:#14231C}
+.vc .hot{background:#F2674A;color:#2B0B02;border-radius:12px;padding:12px 14px;margin:4px 0}
+.vc .off{background:#CFE3D8;border-radius:12px;padding:12px 14px;margin:4px 0}
+.vc .hand{font:700 34px/1.2 Caveat,cursive;color:#16402F}
+.vc .bub{background:#fff;border-radius:4px 18px 18px 18px;padding:14px 16px}
+.vc .stamp{--c:#16402F}
+.vc .lft{font:700 46px/1 'Familjen Grotesk',sans-serif;letter-spacing:-.03em}
+.led{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:44px;border-top:2px solid #080808;padding-top:12px;font-size:14px;line-height:1.3;color:#444}
+.led b{display:block;font:700 clamp(24px,3vw,40px)/1.15 'Familjen Grotesk',sans-serif;letter-spacing:-.03em;color:#080808;font-variant-numeric:tabular-nums;white-space:nowrap}
+.led b.up{animation:led .7s cubic-bezier(.2,1.3,.4,1)}@keyframes led{0%{transform:translateY(12px);color:#C93F20}60%{color:#C93F20}}
+.vs.live .vst{position:sticky;top:0;height:var(--st);padding:clamp(18px,4vh,44px) clamp(20px,5vw,72px);display:flex;flex-direction:column;overflow:hidden}
+.vs.live ol{flex:1;min-height:0;display:block;position:relative}
+.vs.live li{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px 7vw;align-items:center;opacity:0;visibility:hidden;transform:translateY(36px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.vs.live li.on{opacity:1;visibility:visible;transform:none;transition-delay:.08s,.08s,0s}.vs.live li.gone{transform:translateY(-36px)}
+.vs.live .led{margin-top:12px}
+@media(max-width:760px){.vs.live li{grid-template-columns:minmax(0,1fr);align-content:center}.vs.live li p{margin:0;font-size:17px;line-height:1.4}.vc{padding:16px}}
+.dr{background:#F2674A;color:#2B0B02;padding:clamp(80px,11vw,160px) clamp(20px,5vw,72px)}
+.dr h2{max-width:8.5em;margin-bottom:clamp(40px,6vw,80px)}
+.dr dl{margin:0}.dr dl div{--k:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 40px;align-items:center;padding:16px 0;border-top:1px solid #2B0B02}
+.dr dt span{font:700 clamp(34px,4.6vw,60px)/1.05 Caveat,cursive;background:linear-gradient(#2B0B02,#2B0B02) 0 58%/calc(var(--k)*100%) 3px no-repeat}
+.dr dd{margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.4;font-weight:500}
+.dr>p{margin:36px 0 0;font-size:clamp(20px,2vw,26px);line-height:1.35;font-weight:600;max-width:26em}
+@media(max-width:760px){.dr dl div{grid-template-columns:minmax(0,1fr)}}
+.try .cl{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;padding:8px 0;border:0;border-top:1px solid #ddd;background:none;text-align:left}
+.cl span{min-width:0}.cl small{display:block;font-size:13px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cl em{flex:none;font-style:normal;font-weight:700;font-size:14px}.cl em.low{color:#A3180C}
+.mon h5{margin:0 0 12px;font:700 22px/1.1 'Familjen Grotesk',sans-serif;letter-spacing:-.02em}.view:has(.mon){overflow:auto}
 </style>
 </head>
 <body>
@@ -143,7 +178,7 @@ a:focus-visible{outline:3px solid #8A8A8A;outline-offset:4px}
       </nav>
       <div style="display: flex; flex-direction: column; gap: 18px">
         <h1 style="margin: 0; max-width: 7.2em; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(50px, 8.2vw, 116px); line-height: 0.94; letter-spacing: -0.045em">Paper, <br>brought to&nbsp;life.</h1>
-        <p style="margin: 0; max-width: 350px; font-size: 18px; line-height: 1.5; color: #D2D2D2">Simple apps for small businesses, shaped around the way you already work.</p>
+        <p style="margin: 0; max-width: 400px; font-size: 18px; line-height: 1.5; color: #D2D2D2">Bookings, sales, stock, invoices and what's left at month-end. The whole business in one app, shaped around the way you already work.</p>
         <button type="button" class="pill" id="t-open" style="border: 0; font-family: inherit; font-size: inherit; cursor: pointer; align-self: flex-start; display: inline-flex; align-items: center; min-height: 56px; margin-top: 8px; padding: 0 30px; border-radius: 28px; background: #FFFFFF; color: #080808; font-weight: 600; text-decoration: none">Try it with your business</button>
       </div>
     </div>
@@ -193,6 +228,44 @@ a:focus-visible{outline:3px solid #8A8A8A;outline-offset:4px}
   </div>
 </section>
 
+<section style="background: #080808; color: #FFFFFF; padding: clamp(20px, 3vw, 40px) 0 clamp(80px, 11vw, 160px); overflow: hidden">
+  <div style="padding: 0 clamp(20px, 5vw, 72px)">
+    <div data-row style="padding: clamp(24px, 3.4vw, 48px) 0"><div data-line style="height: 1px; background: #5A5A5A; transform-origin: 0 0"></div><div class="rw"><div><h3 data-slide style="margin: 0 0 14px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(38px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.045em">Every rand, in and out.</h3><p style="margin: 0; max-width: 520px; color: #BDBDBD">Sales, supplier invoices and what is left over. Only the owner sees it.</p></div><div class="vz v3" data-viz><div class="vh"><b>This week</b><span>Sample salon, owner only</span></div>
+<div class="m" style="--w:100%;--d:0;--b:#16402F"><span>Sales</span><b>R5 080</b><u></u></div>
+<div class="m" style="--w:25.4%;--d:.6;--b:#F2674A"><span>Colour stock</span><b>R1 290</b><u></u></div>
+<div class="m" style="--w:6.7%;--d:.9;--b:#F2674A"><span>Laundry</span><b>R340</b><u></u></div>
+<div class="m left" style="--w:67.9%;--d:1.2;--b:#16402F"><span>Left over</span><b>R3 450</b><u></u></div></div></div></div>
+  </div>
+</section>
+
+<section class="vs" aria-labelledby="vs-h">
+  <h2 id="vs-h">One visit. Nothing written twice.</h2>
+  <div data-visit><div class="vst"><ol>
+<li><div><h3>Naledi books.</h3><p>Pick the time, the service and who does it. The day fills itself in.</p></div><div class="vc"><div class="vh"><b>Thursday</b><span>Sample salon</span></div><div class="off"><b>8:00 Carla</b><br>Cut with Mia</div><div class="hot"><b>9:30 Naledi</b><br>Tint with Mia, R650</div><div class="off"><b>12:00 Elsa</b><br>Foils with Thandi</div></div></li>
+<li><div><h3>Her reminder is written.</h3><p>Copy it into WhatsApp and send. Birthday messages work the same way.</p></div><div class="vc"><div class="vh"><b>Reminders</b><span>For Thursday</span></div><div class="bub">Hi Naledi, this is a reminder of your tint at Sample salon on Thursday at 9:30.</div></div></li>
+<li><div><h3>Her formula is waiting.</h3><p>No flipping back through the book while she sits in the chair.</p></div><div class="vc"><div class="vh"><b>Naledi</b><span>Last visit</span></div><div class="hand">6.3 with 20 vol, 40 min</div><div style="margin-top:8px">Perfect. Do this again.</div></div></li>
+<li><div><h3>She takes a shampoo.</h3><p>Add it to her visit. The shelf count drops by itself.</p></div><div class="vc"><div class="vh"><b>Stock</b><span>On the shelf</span></div><div class="hot"><div style="display:flex;justify-content:space-between"><b>Shampoo, R180</b><b>12 → 11</b></div></div><div class="ln"><span>Hair mask</span><span>3, running low</span></div><div class="ln"><span>Hair oil</span><span>8</span></div></div></li>
+<li><div><h3>One invoice. Paid.</h3><p>Service and product together, as a PDF with your logo on it.</p></div><div class="vc"><div class="vh"><b>Invoice</b><span>For Naledi</span></div><div class="ln"><span>Tint</span><span>R650</span></div><div class="ln"><span>Shampoo</span><span>R180</span></div><div class="ln t"><span>Total</span><span>R830</span></div><div class="stamp">PAID</div></div></li>
+<li><div><h3>Your month already knows.</h3><p>Sales in, supplier invoices and expenses out. What's left is on the screen.</p></div><div class="vc"><div class="vh"><b>December</b><span>Owner only</span></div><div class="ln"><span>Money in</span><span>R48 620</span></div><div class="ln"><span>Money out</span><span>R27 340</span></div><div class="ln t" style="align-items:end"><span>Left over</span><span class="lft">R21 280</span></div></div></li>
+</ol>
+  <div class="led"><div><b data-led>6</b>booked today</div><div><b data-led>11</b>shampoos on the shelf</div><div><b data-led>R2 690</b>taken today</div></div>
+  </div></div>
+</section>
+
+<section class="dr" aria-labelledby="dr-h">
+  <h2 id="dr-h">The whole business, not just the bookings.</h2>
+  <dl>
+    <div data-viz><dt><span>The bookings book</span></dt><dd>Day, week and month, with the gaps showing.</dd></div>
+    <div data-viz><dt><span>The client cards</span></dt><dd>Every visit, every formula, birthdays and who still owes.</dd></div>
+    <div data-viz><dt><span>The stock list</span></dt><dd>What is on the shelf, what is running low and what it cost you.</dd></div>
+    <div data-viz><dt><span>The invoice pad</span></dt><dd>A PDF with your logo, made straight from the sale.</dd></div>
+    <div data-viz><dt><span>The slips in the drawer</span></dt><dd>Supplier invoices in one list, paid and unpaid.</dd></div>
+    <div data-viz><dt><span>The tip jar</span></dt><dd>Whose tips they are, and what you have handed over.</dd></div>
+    <div data-viz><dt><span>The month-end envelope</span></dt><dd>Money in, money out and what is left, ready for your bookkeeper.</dd></div>
+  </dl>
+  <p>Staff see their bookings. The money stays behind your PIN.</p>
+</section>
+
 <section id="try" class="try" aria-labelledby="try-h">
   <div class="try-in">
     <div class="try-say">
@@ -206,7 +279,7 @@ a:focus-visible{outline:3px solid #8A8A8A;outline-offset:4px}
       <div class="ph"><div class="scr">
         <div class="bar"><b id="t-mono" aria-hidden="true"></b><span id="t-shop"></span></div>
         <div class="view" id="t-view"></div>
-        <div class="tabs"><button type="button" data-tab="day">Day</button><button type="button" data-tab="money">Money</button></div>
+        <div class="tabs"><button type="button" data-tab="day">Day</button><button type="button" data-tab="clients">Clients</button><button type="button" data-tab="stock">Stock</button><button type="button" data-tab="money">Money</button></div>
         <div class="shade" id="t-shade" hidden></div>
         <div class="sheet" id="t-sheet" role="dialog" aria-label="Details" tabindex="-1" hidden></div>
       </div></div>
@@ -268,11 +341,6 @@ a:focus-visible{outline:3px solid #8A8A8A;outline-offset:4px}
 <div class="c" style="--d:0"><b>12 November</b><b>R650</b><span class="f">6.3 with 20 vol, 40 min</span><span>Perfect. Do this again.</span></div>
 <div class="c" style="--d:.6"><b>1 October</b><b>R650</b><span class="f">6.3 with 20 vol, 30 min</span><span>Too warm. Leave it longer.</span></div>
 <div class="c" style="--d:1.2"><b>20 August</b><b>R620</b><span class="f">5.0 with 20 vol, 35 min</span><span>Too dark. Go one lighter.</span></div></div></div></div>
-    <div data-row style="padding: clamp(24px, 3.4vw, 48px) 0"><div data-line style="height: 1px; background: #5A5A5A; transform-origin: 0 0"></div><div class="rw"><div><h3 data-slide style="margin: 0 0 14px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 500; font-size: clamp(38px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.045em">Every rand, in and out.</h3><p style="margin: 0; max-width: 520px; color: #BDBDBD">Sales, supplier invoices and what is left over. Only the owner sees it.</p></div><div class="vz v3" data-viz><div class="vh"><b>This week</b><span>Sample salon, owner only</span></div>
-<div class="m" style="--w:100%;--d:0;--b:#16402F"><span>Sales</span><b>R5 080</b><u></u></div>
-<div class="m" style="--w:25.4%;--d:.6;--b:#F2674A"><span>Colour stock</span><b>R1 290</b><u></u></div>
-<div class="m" style="--w:6.7%;--d:.9;--b:#F2674A"><span>Laundry</span><b>R340</b><u></u></div>
-<div class="m left" style="--w:67.9%;--d:1.2;--b:#16402F"><span>Left over</span><b>R3 450</b><u></u></div></div></div></div>
   </div>
 </section>
 
@@ -340,6 +408,15 @@ class Site {
     /* big lines: rule draws itself, words glide in */
     all('[data-row]').forEach((r) => { const k = flat ? 1 : seg(vh - r.getBoundingClientRect().top, 0, vh * 0.55); r.querySelector('[data-line]').style.transform = 'scaleX(' + k + ')'; const s = r.querySelector('[data-slide]'); s.style.transform = 'translateX(' + (12 * (1 - k)) + 'vw)'; s.style.opacity = 0.2 + 0.8 * k; });
     all('[data-viz]').forEach((z) => { const k = flat ? 1 : cl((vh - z.getBoundingClientRect().top - vh * 0.12) / (vh * 0.5)); z.style.setProperty('--k', k.toFixed(3)); });
+    /* one visit: the day's figures change as each step is reached */
+    const vt = one('[data-visit]'), vs = vt.parentNode; vs.classList.toggle('live', !flat); vt.style.height = flat ? '' : 'calc(var(--st) * 4.6)';
+    const at = flat ? 5 : Math.min(5, Math.floor(prog(vt) * 6));
+    if (at !== this.at || flat !== this.wasFlat) {
+      this.at = at; this.wasFlat = flat;
+      vt.querySelectorAll('li').forEach((l, i) => { l.classList.toggle('on', i === at); l.classList.toggle('gone', i < at); });
+      const val = ['6', at < 3 ? '12' : '11', at < 4 ? 'R1 860' : 'R2 690'];
+      all('[data-led]').forEach((b, i) => { if (b.textContent !== val[i]) { b.textContent = val[i]; b.classList.remove('up'); void b.offsetWidth; b.classList.add('up'); } });
+    }
     all('[data-step]').forEach((s) => { const end = Number(s.dataset.step), k = flat ? 1 : seg(vh - s.getBoundingClientRect().top, vh * 0.05, vh * 0.6), v = end * k; s.firstElementChild.setAttribute('transform', 'translate(50 50) rotate(' + (-172 * (1 - v)).toFixed(1) + ') scale(' + (0.15 + 0.85 * v).toFixed(3) + ') translate(-50 -50)'); });
   }
   draw(cv, form, zoom, end) {
@@ -392,23 +469,24 @@ site.componentDidMount();
   const $ = (id) => document.getElementById(id), root = $('try');
   const COLS = [['Green','#16402F','#CFE3D8','#EDF4F0'],['Plum','#5B1F4C','#EBD3E4','#F8EFF5'],['Blue','#1B3F73','#D0DEF2','#EEF3FA'],['Rust','#8F3417','#F5D8CB','#FBF1EC']];
   const TYPES = {
-    Hair: { who:['Carla','Naledi','Elsa','Joan'], next:['Thandi','Marie','Priya'], role:'Stylist', staff:['Mia','Lebo','Zoe'], svc:[['Cut',280],['Blow-dry',220],['Tint',650],['Foils',980]], day:[0,2,3,1], note:['Two fingers off, keep the fringe.','6.3 with 20 vol, 35 minutes.','Fine foils, toner 9.1.','Big round brush, no spray.'] },
-    Barber: { who:['Sipho','Ruan','Ahmed','Kabelo'], next:['Themba','Johan','Yusuf'], role:'Barber', staff:['Dino','Sam','Vusi'], svc:[['Fade',150],['Beard',90],['Cut and beard',220],['Kids cut',100]], day:[0,2,0,1], note:['Skin fade, long on top.','Keep the beard full at the chin.','Number 2 sides, scissors on top.','Sits still for a sweet.'] },
-    Nails: { who:['Lerato','Anke','Fatima','Zanele'], next:['Nomsa','Chantel','Aisha'], role:'Nail tech', staff:['Mia','Pinky','Tash'], svc:[['Gel overlay',320],['Fill',260],['Acrylic set',450],['Pedi',280]], day:[0,2,1,3], note:['Almond shape, dusty pink.','Short and square. No glitter.','Medium coffin, milky white.','Always takes the red.'] }
+    Hair: { prod:[['Shampoo',180,12],['Hair mask',250,3],['Hair oil',220,8]], who:['Carla','Naledi','Elsa','Joan'], next:['Thandi','Marie','Priya'], role:'Stylist', staff:['Mia','Lebo','Zoe'], svc:[['Cut',280],['Blow-dry',220],['Tint',650],['Foils',980]], day:[0,2,3,1], note:['Two fingers off, keep the fringe.','6.3 with 20 vol, 35 minutes.','Fine foils, toner 9.1.','Big round brush, no spray.'] },
+    Barber: { prod:[['Beard oil',140,9],['Pomade',160,3],['Comb',60,14]], who:['Sipho','Ruan','Ahmed','Kabelo'], next:['Themba','Johan','Yusuf'], role:'Barber', staff:['Dino','Sam','Vusi'], svc:[['Fade',150],['Beard',90],['Cut and beard',220],['Kids cut',100]], day:[0,2,0,1], note:['Skin fade, long on top.','Keep the beard full at the chin.','Number 2 sides, scissors on top.','Sits still for a sweet.'] },
+    Nails: { prod:[['Cuticle oil',90,10],['Hand cream',120,3],['Nail file',40,20]], who:['Lerato','Anke','Fatima','Zanele'], next:['Nomsa','Chantel','Aisha'], role:'Nail tech', staff:['Mia','Pinky','Tash'], svc:[['Gel overlay',320],['Fill',260],['Acrylic set',450],['Pedi',280]], day:[0,2,1,3], note:['Almond shape, dusty pink.','Short and square. No glitter.','Medium coffin, milky white.','Always takes the red.'] }
   };
   const PAST = [2140, 1860, 0, 0, 0], HRS = [8, 9, 12, 14.5], LEN = [1, 1.5, 1.5, 1], R = (n) => 'R' + Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ' ');
   const clock = (h) => Math.floor(h) + ':' + (h % 1 ? '30' : '00');
-  let name = '', type = 'Hair', col = 0, tab = 'day', appts, open, did = { book:0, pay:0, inv:0 }, mine = null, shown = 0, back = null;
+  let stock = [], name = '', type = 'Hair', col = 0, tab = 'day', appts, open, did = { book:0, pay:0, inv:0 }, mine = null, shown = 0, back = null;
   const shop = () => name.trim() || 'Your salon';
   const mono = () => shop().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).slice(0, 2).map((w) => Array.from(w.replace(/[^\p{L}\p{N}]/gu, ''))[0]).join('').toUpperCase();
   /* everything typed goes in as text, never as HTML */
   const h = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tag === 'button') e.type = 'button'; e.append(...kids); return e; };
   const on = (e, f) => { e.addEventListener('click', f); return e; };
   const press = (box, b) => [...box.children].forEach((c) => c.setAttribute('aria-pressed', c === b));
-  const taken = () => appts.reduce((s, a) => s + (a.paid ? a.svc[1] : 0), 0);
+  const taken = () => appts.reduce((s, a) => s + (a.paid ? total(a) : 0), 0);
+  const total = (a) => a.svc[1] + (a.item ? a.item[1] : 0);
 
   function reset() {
-    const T = TYPES[type];
+    const T = TYPES[type]; stock = T.prod.map((p) => p[2]);
     appts = T.who.map((w, i) => ({ who:w, by:T.staff[i % 3], at:HRS[i], len:LEN[i], svc:T.svc[T.day[i]], note:T.note[T.day[i]], paid:i === 0 ? 'Card' : '' }));
     open = [{ at:10.5, len:1.5 }, { at:13.5, len:1 }]; did = { book:0, pay:0, inv:0 }; mine = null; shown = taken(); tab = 'day'; close(); draw();
   }
@@ -419,7 +497,7 @@ site.componentDidMount();
   }
   function coach() {
     const s = !did.book ? 0 : !did.pay ? 1 : !did.inv ? 2 : 3; root.classList.remove('s0','s1','s2','s3'); root.classList.add('s' + s);
-    const txt = ['Tap an open time and book someone in.', 'Now tap ' + (mine ? mine.who : 'a client') + ' and take the payment.', 'Open the invoice and see whose name is on it.', 'One client, start to finish. Now look at Money.'][s];
+    const txt = ['Tap an open time and book someone in.', 'Tap ' + (mine ? mine.who : 'a client') + '. Sell a product too, then take the payment.', 'Open the invoice and see whose name is on it.', 'Nothing typed twice. Now look at Stock and Money.'][s];
     if ($('t-coach').textContent !== txt) $('t-coach').textContent = txt;
   }
   function draw(pop) {
@@ -436,6 +514,11 @@ site.componentDidMount();
         if (a.paid) b.append(h('em', '', 'Paid')); place(on(b, () => client(a)), a);
       });
       v.append(g);
+    } else if (tab === 'clients') {
+      v.append(h('div', 'mon', h('h5', '', 'Clients'), ...appts.map((a) => on(h('button', 'cl', h('span', '', h('strong', '', a.who), h('small', '', a.note)), h('em', a.paid ? '' : 'low', a.paid ? 'Paid' : R(total(a)) + ' to pay')), () => client(a)))));
+    } else if (tab === 'stock') {
+      const T = TYPES[type], sold = appts.filter((a) => a.paid && a.item);
+      v.append(h('div', 'mon', h('h5', '', 'On the shelf'), ...T.prod.map((p, i) => h('div', 'cl', h('span', '', h('strong', '', p[0]), h('small', '', 'Sells for ' + R(p[1]))), h('em', stock[i] < 4 ? 'low' : '', stock[i] + (stock[i] < 4 ? ', running low' : ' left')))), h('div', 'note', sold.length ? 'Sold today: ' + sold.map((a) => a.item[0] + ' to ' + a.who).join(', ') + '. The count changed by itself.' : 'Sell something to a client and watch the count drop.')));
     } else {
       const now = taken(), days = [...PAST]; days[2] = now; const max = 2600, wk = PAST[0] + PAST[1] + now;
       const big = h('div', 'big', R(shown)), bars = h('div', 'bars');
@@ -470,13 +553,16 @@ site.componentDidMount();
   function client(a) {
     const kids = [h('h4', '', a.who), h('p', '', a.svc[0] + ' with ' + a.by + ' at ' + clock(a.at) + ', ' + R(a.svc[1])), h('div', 'note', h('strong', '', 'Last time: '), a.note)];
     if (a.paid) kids.push(on(h('button', 'do', 'See the invoice'), () => invoice(a)));
-    else { let how = 0; const W = ['Card','Cash','EFT']; kids.push(h('p', 'l', 'How are they paying?'), choices('three', W.map((x) => [x]), 0, (i) => { how = i; }), on(h('button', 'do', 'Take ' + R(a.svc[1])), () => { a.paid = W[how]; did.pay = did.book = 1; draw(); paid(a); })); }
+    else { let how = 0, sell = -1; const W = ['Card','Cash','EFT'], P = TYPES[type].prod, due = () => a.svc[1] + (sell < 0 ? 0 : P[sell][1]);
+      const go = on(h('button', 'do', 'Take ' + R(due())), () => { if (sell >= 0) { a.item = P[sell]; stock[sell]--; } a.paid = W[how]; did.pay = did.book = 1; draw(); paid(a); });
+      const can = P.map((p, i) => i).filter((i) => stock[i] > 0);
+      kids.push(h('p', 'l', 'Taking something home?'), choices('', [['Nothing'], ...can.map((i) => [P[i][0], h('small', '', R(P[i][1]))])], 0, (i) => { sell = i ? can[i - 1] : -1; go.textContent = 'Take ' + R(due()); }), h('p', 'l', 'How are they paying?'), choices('three', W.map((x) => [x]), 0, (i) => { how = i; }), go); }
     sheet(a.who, ...kids);
   }
-  function paid(a) { sheet('Payment taken', h('h4', '', R(a.svc[1]) + ' is in.'), h('p', '', a.who + ' paid by ' + (a.paid === 'EFT' ? 'EFT' : a.paid.toLowerCase()) + '. You have taken ' + R(taken()) + ' today.'), on(h('button', 'do', 'See the invoice'), () => invoice(a))); }
+  function paid(a) { sheet('Payment taken', h('h4', '', R(total(a)) + ' is in.'), h('p', '', a.who + ' paid by ' + (a.paid === 'EFT' ? 'EFT' : a.paid.toLowerCase()) + '. You have taken ' + R(taken()) + ' today.'), on(h('button', 'do', 'See the invoice'), () => invoice(a))); }
   function invoice(a) {
     did.inv = 1; did.pay = 1; did.book = 1; coach(); const ln = (x, y, t) => h('div', 'ln' + (t ? ' t' : ''), h('span', '', x), h('span', '', y));
-    sheet('Invoice', h('div', 'inv', h('div', 'top', h('b', 'm', mono()), h('h4', '', shop())), h('p', '', 'Sample invoice 0' + (41 + appts.indexOf(a)) + ' for ' + a.who), ln(a.svc[0] + ' with ' + a.by, R(a.svc[1])), ln('Total', R(a.svc[1]), 1), h('div', 'stamp', 'PAID')), on(h('button', 'do', 'See today\'s money'), () => { tab = 'money'; close(); draw(); }));
+    sheet('Invoice', h('div', 'inv', h('div', 'top', h('b', 'm', mono()), h('h4', '', shop())), h('p', '', 'Sample invoice 0' + (41 + appts.indexOf(a)) + ' for ' + a.who), ln(a.svc[0] + ' with ' + a.by, R(a.svc[1])), ...(a.item ? [ln(a.item[0], R(a.item[1]))] : []), ln('Total', R(total(a)), 1), h('div', 'stamp', 'PAID')), on(h('button', 'do', 'See today\'s money'), () => { tab = 'money'; close(); draw(); }));
   }
   Object.keys(TYPES).forEach((t) => { const b = on(h('button', 'o', t), () => { type = t; press($('t-type'), b); reset(); }); b.setAttribute('aria-pressed', t === type); $('t-type').append(b); });
   COLS.forEach((c, i) => { const b = on(h('button', 's'), () => { col = i; press($('t-col'), b); brand(); }); b.style.background = c[1]; b.setAttribute('aria-label', c[0]); b.setAttribute('aria-pressed', i === col); $('t-col').append(b); });
